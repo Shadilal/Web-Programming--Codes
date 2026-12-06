@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form style="display: flex; flex-direction: column; justify-content: center; align-items: center;" action="">
+        <label>Year:</label> <input type="text" name="" id="year"><br><br>
+        <label>Month (1-12): </label><input type="text" name="" id="month"><br>
+    </form>
+    <button onclick="fetchCalender()">Search</button><br><br>
+    <div id="data"></div>
+    <script>
+        function fetchCalender() {
+        let  year = document.getElementById('year').value
+        let  month = document.getElementById('month').value - 1
+        if(!year || !month ){
+            alert("Enter dates to continue")
+            return
+        }
+        let table  = document.getElementById("data")
+            // this code selectes the last date of the provided month
+            let date = new Date(year,month + 1 ,0)
+            // which day of the week the first date of the selected month falls on
+            let day  = new Date(year , month ,1).getDay()
+            // how many days in month
+            let days = date.getDate()
+        let calender = "<table border='1'><tr><th>SUN</th><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SAT</th></tr><tr>";
+        for(let i=0;i<day;i++){
+            calender +="<td></td>";
+        }
+        for(i=1;i<=days;i++){
+            calender+="<td>"+i+"</td>";
+            if((day + i) % 7 == 0){
+                calender += "</tr><tr>"
+            }
+        }
+        calender +="</tr></table>"
+        console.log(calender)
+        table.innerHTML = calender
+        }
+    </script>
+</body>
+
+</html>
